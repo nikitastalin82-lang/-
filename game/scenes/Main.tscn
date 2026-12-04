@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://cg8h5vqyn70mq"]
+
+[ext_resource type="PackedScene" path="res://scenes/Player.tscn" id="1_player"]
+[ext_resource type="PackedScene" path="res://scenes/Companion.tscn" id="2_companion"]
+[ext_resource type="PackedScene" path="res://scenes/UI.tscn" id="4_ui"]
+[ext_resource type="PackedScene" path="res://scenes/NPC.tscn" id="5_npc"]
+[ext_resource type="PackedScene" uid="uid://b3e10guepe37q" path="res://assets/models/gats.glb" id="6_gats_model"]
+[ext_resource type="PackedScene" uid="uid://dsi57iykab32n" path="res://assets/models/hisoka.glb" id="7_hisoka_model"]
+[ext_resource type="PackedScene" uid="uid://cf2o4yltsvqm6" path="res://assets/models/gon.glb" id="8_gon_model"]
+[ext_resource type="PackedScene" path="res://scenes/NightSky.tscn" id="10_night_sky"]
+[ext_resource type="Script" uid="uid://ndb1uu2yg6tq" path="res://scenes/main.gd" id="12_main"]
+[ext_resource type="Script" uid="uid://d1vevn30nckq1" path="res://scenes/town.gd" id="13_town"]
+
+[node name="Main" type="Node3D" unique_id=329527871]
+script = ExtResource("12_main")
+
+[node name="Town" type="Node3D" parent="." unique_id=694388531]
+script = ExtResource("13_town")
+
+[node name="NightSky" parent="." unique_id=20770088 instance=ExtResource("10_night_sky")]
+tonemap_exposure = 1.08
+moon_energy = 0.9
+wind_direction = 2.35619451204804
+
+[node name="Player" parent="." unique_id=1584366096 instance=ExtResource("1_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 9)
+
+[node name="Companion" parent="." unique_id=2089076182 instance=ExtResource("2_companion")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.2, 12)
+
+[node name="NPC_Gats" parent="." unique_id=325907490 instance=ExtResource("5_npc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, 5.5)
+model_scene = ExtResource("6_gats_model")
+model_scale = 1.07
+greeting_anim = "Head_Nod"
+
+[node name="NPC_Hisoka" parent="." unique_id=15386063 instance=ExtResource("5_npc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, 4)
+model_scene = ExtResource("7_hisoka_model")
+model_scale = 0.53
+greeting_anim = "Idle_Talking"
+
+[node name="NPC_Gon" parent="." unique_id=1930334041 instance=ExtResource("5_npc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -7)
+model_scene = ExtResource("8_gon_model")
+model_scale = 0.53
+
+[node name="UI" parent="." unique_id=1933763071 instance=ExtResource("4_ui")]
