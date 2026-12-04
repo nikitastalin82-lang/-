@@ -1,0 +1,26 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "godot": {
+        "type": "local",
+        "command": ["uvx", "godot-editor-mcp"],
+        "protocol": "legacy"
+      },
+      "sketchfab": {
+        "type": "local",
+        "command": [
+          "uvx",
+          "--from",
+          "sketchfab-mcp-fastmcp",
+          "--with",
+          "mcp<2",
+          "sketchfab-mcp"
+        ],
+        "environment": {
+          "SKETCHFAB_API_TOKEN": "c6da495e990f43669cb3298f64c1095e"
+        }
+      }
+    }
+  }
+}
